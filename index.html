@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پردا · فهرست</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<script src="app.js"></script>
+<style>
+  /* hub page layout only */
+  .toolbar-groups { display:flex; flex-wrap:wrap; gap:var(--pd-s3) var(--pd-s4); }
+  .phone-wrap { display:none; }
+  @media (min-width:900px) {
+    .app { max-width:none; flex-direction:row; align-items:flex-start; justify-content:center; gap:32px; padding:0 var(--pd-s4); }
+    .app > .app-main { flex:1 1 0; max-width:430px; min-width:0; }
+    .phone-wrap { display:block; position:sticky; top:16px; flex:none; }
+    .phone-wrap iframe { display:block; width:390px; height:844px; border-radius:36px; border:10px solid var(--pd-ink-900); background:var(--pd-bg); }
+  }
+</style>
+</head>
+<!-- Hub · فاز ۲ بستهٔ الف (فهرست از آرایهٔ HUB در پایین همین فایل ساخته می‌شود). هر ردیک یک صفحه یا حالت است؛ app.js خودش theme/glass را به پیوندها می‌دهد. -->
+<body>
+<div class="app">
+  <main class="app-main">
+
+    <header class="stack" style="gap:6px; padding-top:20px">
+      <h1 class="t-1">پردا · نسخهٔ بعدی</h1>
+      <p class="t-sm c-2">نمونهٔ کلیک‌پذیر پنل فروشنده · همهٔ جرنی‌ها</p>
+    </header>
+
+    <!-- نوار حالت نمایش: پوسته و شیشه -->
+    <nav class="toolbar-groups" aria-label="حالت نمایش نمونه">
+      <div class="chips">
+        <a class="chip" data-t="light" href="?theme=light"><span>روشن</span></a>
+        <a class="chip" data-t="dark" href="?theme=dark"><span>تیره</span></a>
+      </div>
+      <div class="chips">
+        <a class="chip" data-g="lite" href="?glass=lite"><span>شیشهٔ سبک</span></a>
+        <a class="chip" data-g="full" href="?glass=full"><span>شیشهٔ کامل</span></a>
+        <a class="chip" data-g="auto" href="?glass=auto"><span>خودکار</span></a>
+      </div>
+    </nav>
+
+    <div id="hub"></div>
+
+  </main>
+
+  <!-- پیش‌نمایش رایانه: قاب موبایل کنار فهرست، فقط از ۹۰۰ پیکسل به بالا -->
+  <div class="phone-wrap">
+    <iframe name="phone" src="screens/s-auth-01.html" width="390" height="844" title="پیش‌نمایش صفحه در قاب موبایل"></iframe>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // نوار حالت نمایش: نشانه‌گذاری گزینهٔ فعال و ساخت پیوند هر چیپ با نگه‌داشتن پارامتر دیگر
+  var shot = PD.q.get('shot') ? '&shot=1' : '';
+  document.querySelectorAll('.chip[data-t]').forEach(function (a) {
+    a.href = '?theme=' + a.dataset.t + '&glass=' + PD.glass + shot;
+    a.classList.toggle('on', PD.theme === a.dataset.t);
+  });
+  document.querySelectorAll('.chip[data-g]').forEach(function (a) {
+    a.href = '?theme=' + PD.theme + '&glass=' + a.dataset.g + shot;
+    a.classList.toggle('on', PD.glass === a.dataset.g);
+  });
+  // فهرست صفحه‌ها: [عنوان بخش, [[آیکون, عنوان, شناسه/توضیح, نشانی], …]]
+  var S = 'screens/', HUB = [
+    ['J1 · ورود و ثبت‌نام (از اول تا آخر)', [
+      ['login', 'ورود فروشنده', 'S-AUTH-01', S + 's-auth-01.html'],
+      ['sms', 'کد ورود', 'S-AUTH-02 · هر کدی قبول است؛ ۰۰۰۰۰ = کد نادرست', S + 's-auth-02.html'],
+      ['user', 'ثبت‌نام فروشنده (شمارهٔ تازه)', 'S-AUTH-03', S + 's-auth-03.html'],
+      ['check', 'فروشگاه شما ساخته شد', 'S-START-01', S + 's-start-01.html'],
+      ['rocket', 'اولین ورود به میز کار + تور معرفی', 'S-START-02 · استوری «شروع کار» یک بار خودکار باز می‌شود', S + 's-home-01.html?state=empty&tour=1']]],
+    ['J1 · حالت‌ها', [
+      ['warn', 'شمارهٔ نادرست', 'S-AUTH-01', S + 's-auth-01.html?state=error'],
+      ['login', 'ورود دوباره (یک لمس)', 'S-AUTH-01', S + 's-auth-01.html?state=relogin'],
+      ['login', 'ورود با شمارهٔ قبلی (می‌رود به میز کار)', 'S-AUTH-01', S + 's-auth-01.html?state=filled&as=old'],
+      ['refresh', 'ارسال دوباره کد', 'S-AUTH-02', S + 's-auth-02.html?state=resend'],
+      ['warn', 'کد نادرست', 'S-AUTH-02', S + 's-auth-02.html?state=error'],
+      ['clock', 'کد منقضی', 'S-AUTH-02', S + 's-auth-02.html?state=expired'],
+      ['warn', 'خطاهای ثبت‌نام', 'S-AUTH-03', S + 's-auth-03.html?state=error'],
+      ['clock', 'حساب هنوز فعال نشده', 'S-AUTH-04', S + 's-auth-04.html'],
+      ['clock', 'فهرست انتظار', 'S-AUTH-04', S + 's-auth-04.html?state=waitlist']]],
+    ['J2 · شروع و راه‌اندازی (چک‌لیست)', [
+      ['home', 'میز کار، ۲ از ۴ (پیج متصل نیست)', 'S-HOME-01', S + 's-home-01.html?state=empty'],
+      ['home', 'میز کار، ۳ از ۴ (پیج متصل)', 'S-HOME-01', S + 's-home-01.html?state=new'],
+      ['check', 'میز کار، ۴ از ۴: «انجام شد» و بعد حذف همیشگی', 'S-HOME-01 · فقط یک بار نشان داده می‌شود', S + 's-home-01.html?setup=done'],
+      ['refresh', 'بازنشانی چک‌لیست و تور معرفی', 'حافظهٔ نمونه پاک می‌شود و ۴ از ۴ دوباره دیده می‌شود', S + 's-home-01.html?setup=done&reset=1'],
+      ['play', 'استوری «شروع کار» (تور معرفی)', 'S-START-02', S + 's-home-01.html?state=empty&open=start'],
+      ['play', 'استوری «ساخت محصول»', 'S-HOME-01', S + 's-home-01.html?state=new&open=product']]],
+    ['J3 · اتصال پیج (از اول تا آخر)', [
+      ['home', 'میز کار، پیج متصل نیست', 'S-HOME-01', S + 's-home-01.html?state=empty'],
+      ['instagram', 'اتصال اینستاگرام', 'S-CONNECT-01', S + 's-connect-01.html'],
+      ['shield', 'یادآوری فیلترشکن', 'S-CONNECT-01', S + 's-connect-01.html?sheet=sheet-vpn'],
+      ['login', 'صفحهٔ اجازهٔ اینستاگرام (فقط جانگه‌دار)', 'بیرون از پردا · همهٔ نتیجه‌ها از اینجا', S + 'out-instagram.html'],
+      ['check', 'پیجت وصل شد', 'S-CONNECT-02', S + 's-connect-02.html']]],
+    ['J3 · حالت‌ها و برگه‌ها', [
+      ['steps', 'برگهٔ راهنمای قدم‌به‌قدم', 'S-CONNECT-01', S + 's-connect-01.html?sheet=sheet-guide'],
+      ['play', 'برگهٔ ویدیوی آموزش', 'S-CONNECT-01', S + 's-connect-01.html?sheet=sheet-video'],
+      ['briefcase', 'برگهٔ تغییر نوع پیج', 'S-CONNECT-01', S + 's-connect-01.html?sheet=sheet-type'],
+      ['warn', 'خطای اتصال (بنر)', 'S-CONNECT-01', S + 's-connect-01.html?state=error'],
+      ['clock', 'اتصال هنوز تموم نشده', 'S-CONNECT-02', S + 's-connect-02.html?state=pending'],
+      ['x', 'اتصال انجام نشد', 'S-CONNECT-02', S + 's-connect-02.html?state=error'],
+      ['clock', 'این تلاش منقضی شد', 'S-CONNECT-02', S + 's-connect-02.html?state=expired'],
+      ['link', 'پیج به فروشگاه دیگری وصل است', 'S-CONNECT-02', S + 's-connect-02.html?state=taken'],
+      ['shield', 'اجازهٔ دسترسی کامل داده نشد', 'S-CONNECT-02', S + 's-connect-02.html?state=incomplete'],
+      ['clock', 'ظرفیت اتصال پر است', 'S-CONNECT-02', S + 's-connect-02.html?state=capacity'],
+      ['play', 'استوری «اتصال پیج»', 'S-HOME-01', S + 's-home-01.html?state=empty&story=0']]],
+    ['J4 · میز کار', [
+      ['home', 'میز کار، فروشگاه در حال فروش', 'S-HOME-01 · کارت‌های قدم بعدی، آمار، مسیر خرید ۷ روز، امروز پردا…', S + 's-home-01.html'],
+      ['home', 'میز کار، فروشگاه تازه (۳ از ۴)', 'S-HOME-01 · صفرها با متن راهنما', S + 's-home-01.html?state=new'],
+      ['home', 'میز کار، پیج متصل نیست (۲ از ۴)', 'S-HOME-01', S + 's-home-01.html?state=empty'],
+      ['refresh', 'میز کار، بارگذاری', 'S-HOME-01', S + 's-home-01.html?state=loading'],
+      ['bell', 'اعلان‌ها (برگه)', 'S-HOME-02', S + 's-home-01.html?sheet=sheet-notif'],
+      ['bell', 'اعلان‌ها، خالی', 'S-HOME-02', S + 's-home-01.html?sheet=sheet-notif&notif=empty'],
+      ['refresh', 'بازنشانی حافظهٔ نمونه', 'استوری‌های دیده‌شده، بنر ترب‌پی، چک‌لیست و تور', S + 's-home-01.html?reset=1']]],
+    ['استوری‌های آموزشی (۹ استوری، ۷۸ اسلاید)', [
+      ['rocket', 'S0 · شروع کار (۸)', 'تور معرفی', S + 's-home-01.html?open=start'],
+      ['instagram', 'S1 · اتصال پیج (۷)', '', S + 's-home-01.html?state=empty&open=connect'],
+      ['spark', 'S2 · امکانات پردا (۷)', '', S + 's-home-01.html?open=features'],
+      ['box', 'S3 · ساخت محصول (۱۰)', 'تصویرها از فرم تازهٔ افزودن محصول', S + 's-home-01.html?open=product'],
+      ['comment', 'S4 · از کامنت تا خرید (۱۱)', '', S + 's-home-01.html?open=comment'],
+      ['truck', 'S5 · سفارش و ارسال (۸)', '', S + 's-home-01.html?open=ship'],
+      ['send', 'S6 · انتشار محصول در اینستاگرام (۹)', '', S + 's-home-01.html?open=publish'],
+      ['swap', 'S7 · پاسخ خودکار اینستاگرام (۸)', '', S + 's-home-01.html?open=reply'],
+      ['bank', 'S8 · قسطی، ترب‌پی و تسویه (۱۰)', '', S + 's-home-01.html?open=money']]],
+    ['J6 · محصولات و صفحهٔ محصول', [
+      ['box', 'محصولات', 'S-PRODUCTS-01 · فیلتر، جستجو، مرتب‌سازی، کارهای هر محصول', S + 's-products-01.html'],
+      ['sort', 'برگهٔ مرتب‌سازی', 'S-PRODUCTS-01', S + 's-products-01.html?sheet=sheet-sort'],
+      ['box', 'محصولات، خالی', 'S-PRODUCTS-01', S + 's-products-01.html?state=empty'],
+      ['search', 'محصولات، جستجوی بی‌نتیجه', 'S-PRODUCTS-01', S + 's-products-01.html?state=zero'],
+      ['eye', 'صفحهٔ محصول، در حال فروش (چندمدلی)', 'S-PRODUCTS-02 · فقط دیدن', S + 's-products-02.html'],
+      ['eye', 'صفحهٔ محصول، تک‌مدلی', 'S-PRODUCTS-02', S + 's-products-02.html?p=shal'],
+      ['info', 'صفحهٔ محصول، شروع نشده', 'S-PRODUCTS-02', S + 's-products-02.html?state=draft'],
+      ['stop', 'صفحهٔ محصول، فروش متوقف', 'S-PRODUCTS-02', S + 's-products-02.html?state=stopped'],
+      ['box', 'صفحهٔ محصول، ناموجود', 'S-PRODUCTS-02', S + 's-products-02.html?state=out'],
+      ['qr', 'برگهٔ بارکد QR (آنلاین / حضوری)', 'S-PRODUCTS-02', S + 's-products-02.html?sheet=sheet-qr'],
+      ['card', 'برگهٔ کارت چاپی', 'S-PRODUCTS-02', S + 's-products-02.html?sheet=sheet-card'],
+      ['stop', 'برگهٔ توقف فروش', 'S-PRODUCTS-02', S + 's-products-02.html?sheet=sheet-stop'],
+      ['trash', 'حذف: محصول سفارش دارد (حذف نمی‌شود)', 'S-PRODUCTS-02', S + 's-products-02.html?sheet=sheet-del'],
+      ['trash', 'حذف: تأیید', 'S-PRODUCTS-02', S + 's-products-02.html?state=draft&sheet=sheet-del'],
+      ['warn', 'محصول پیدا نشد', 'S-PRODUCTS-02', S + 's-products-02.html?state=notfound'],
+      ['refresh', 'صفحهٔ محصول، بارگذاری', 'S-PRODUCTS-02', S + 's-products-02.html?state=loading'],
+      ['send', 'بستهٔ انتشار در اینستاگرام', 'S-PRODUCTS-04', S + 's-products-04.html'],
+      ['send', 'بستهٔ انتشار یک محصول', 'S-PRODUCTS-04', S + 's-products-04.html?one=1'],
+      ['send', 'بستهٔ انتشار، خالی', 'S-PRODUCTS-04', S + 's-products-04.html?state=empty']]],
+    ['J8 · سفارش و ارسال', [
+      ['list', 'سفارش‌ها', 'S-ORDERS-01', S + 's-orders-01.html'],
+      ['truck', 'ارسال‌شده', 'S-ORDERS-01', S + 's-orders-01.html?tab=shipped'],
+      ['check', 'بسته‌شده', 'S-ORDERS-01', S + 's-orders-01.html?tab=closed'],
+      ['check', 'بدون سفارش ارسال‌نشده', 'S-ORDERS-01', S + 's-orders-01.html?done=1'],
+      ['list', 'خالی', 'S-ORDERS-01', S + 's-orders-01.html?state=empty'],
+      ['warn', 'خطا', 'S-ORDERS-01', S + 's-orders-01.html?state=error'],
+      ['sort', 'مرتب‌سازی', 'S-ORDERS-01', S + 's-orders-01.html?sheet=sheet-sort'],
+      ['print', 'چاپ برچسب‌ها', 'S-ORDERS-01', S + 's-orders-01.html?sheet=sheet-labels'],
+      ['list', 'جزئیات، در انتظار ارسال', 'S-ORDERS-02', S + 's-orders-02.html'],
+      ['clock', 'جزئیات، دیرکرد', 'S-ORDERS-02', S + 's-orders-02.html?state=late'],
+      ['card', 'جزئیات، قسطی', 'S-ORDERS-02', S + 's-orders-02.html?state=inst'],
+      ['truck', 'جزئیات، ارسال شده', 'S-ORDERS-02', S + 's-orders-02.html?state=shipped'],
+      ['check', 'جزئیات، تحویل شده', 'S-ORDERS-02', S + 's-orders-02.html?state=delivered'],
+      ['x', 'جزئیات، لغو شد', 'S-ORDERS-02', S + 's-orders-02.html?state=cancelled'],
+      ['warn', 'جزئیات، پیدا نشد', 'S-ORDERS-02', S + 's-orders-02.html?state=notfound'],
+      ['truck', 'ثبت ارسال', 'S-ORDERS-03', S + 's-orders-02.html?sheet=sheet-ship'],
+      ['send', 'پیام آماده', 'S-ORDERS-03', S + 's-orders-02.html?state=shipped&sheet=sheet-msg'],
+      ['print', 'برچسب ارسال', 'S-ORDERS-04', S + 's-orders-02.html?sheet=sheet-label'],
+      ['x', 'لغو سفارش', 'S-ORDERS-05', S + 's-orders-02.html?sheet=sheet-cancel'],
+      ['x', 'لغو سفارش، قسطی', 'S-ORDERS-05', S + 's-orders-02.html?state=inst&sheet=sheet-cancel'],
+      ['refresh', 'بارگذاری', 'S-ORDERS-01', S + 's-orders-01.html?state=loading']]],
+    ['J9 · فروش‌ها', [
+      ['chart', 'فروش‌ها', 'S-SALES-01', S + 's-sales-01.html'],
+      ['chart', 'خالی', 'S-SALES-01', S + 's-sales-01.html?state=empty'],
+      ['search', 'بدون نتیجه', 'S-SALES-01', S + 's-sales-01.html?state=zero'],
+      ['calendar', 'بازهٔ دلخواه', 'S-SALES-01', S + 's-sales-01.html?sheet=sheet-range'],
+      ['refresh', 'بارگذاری', 'S-SALES-01', S + 's-sales-01.html?state=loading']]],
+    ['J10 · کیف پول و تسویه', [
+      ['wallet', 'کیف پول و تسویه، آماده', 'S-WALLET-01', S + 's-wallet-01.html'],
+      ['lock', 'قفل', 'S-WALLET-01', S + 's-wallet-01.html?state=locked'],
+      ['sms', 'کد پیامکی', 'S-WALLET-01', S + 's-wallet-01.html?state=locked&sheet=sheet-otp'],
+      ['send', 'درخواست تسویه', 'S-WALLET-02', S + 's-wallet-01.html?sheet=sheet-settle'],
+      ['check', 'درخواست ثبت شد', 'S-WALLET-01', S + 's-wallet-01.html?state=requested'],
+      ['coin', 'موجودی صفر', 'S-WALLET-01', S + 's-wallet-01.html?state=zero'],
+      ['bank', 'بدون حساب', 'S-WALLET-01', S + 's-wallet-01.html?state=nobank'],
+      ['store', 'فروشگاه تازه', 'S-WALLET-01', S + 's-wallet-01.html?state=empty'],
+      ['bank', 'حساب بانکی', 'S-WALLET-03', S + 's-wallet-03.html'],
+      ['bank', 'بدون کارت', 'S-WALLET-03', S + 's-wallet-03.html?state=empty'],
+      ['clock', 'در حال بررسی', 'S-WALLET-03', S + 's-wallet-03.html?state=pending'],
+      ['plus', 'افزودن کارت', 'S-WALLET-03', S + 's-wallet-03.html?sheet=sheet-card'],
+      ['refresh', 'بارگذاری', 'S-WALLET-01', S + 's-wallet-01.html?state=loading']]],
+    ['J11 · فروش قسطی با اعتبار خودم', [
+      ['percent', 'فروش قسطی با اعتبار خودم', 'S-CREDIT-01', S + 's-credit-01.html'],
+      ['percent', 'آماده', 'S-CREDIT-01', S + 's-credit-01.html?state=ready'],
+      ['check', 'روشن', 'S-CREDIT-01', S + 's-credit-01.html?state=on'],
+      ['refresh', 'بارگذاری', 'S-CREDIT-01', S + 's-credit-01.html?state=loading']]],
+    ['J12 · حساب من و تنظیمات', [
+      ['user', 'حساب من', 'S-ACCOUNT-01', S + 's-account-01.html'],
+      ['store', 'فروشگاه تازه', 'S-ACCOUNT-01', S + 's-account-01.html?state=new'],
+      ['store', 'اطلاعات فروشگاه', 'S-ACCOUNT-02', S + 's-account-02.html'],
+      ['warn', 'اطلاعات فروشگاه، ناقص', 'S-ACCOUNT-02', S + 's-account-02.html?state=empty'],
+      ['comment', 'پاسخ خودکار', 'S-ACCOUNT-03', S + 's-account-03.html'],
+      ['power', 'پاسخ خودکار، خاموش', 'S-ACCOUNT-03', S + 's-account-03.html?state=off'],
+      ['instagram', 'پاسخ خودکار، بدون پیج', 'S-ACCOUNT-03', S + 's-account-03.html?state=noconnect'],
+      ['truck', 'هزینه ارسال', 'S-ACCOUNT-04', S + 's-account-04.html'],
+      ['warn', 'هزینه ارسال، مشخص نشده', 'S-ACCOUNT-04', S + 's-account-04.html?state=empty'],
+      ['card', 'روش‌های پرداخت', 'S-ACCOUNT-05', S + 's-account-05.html'],
+      ['check', 'ترب‌پی وصل', 'S-ACCOUNT-05', S + 's-account-05.html?state=torob'],
+      ['warn', 'هر دو خاموش', 'S-ACCOUNT-05', S + 's-account-05.html?state=alloff'],
+      ['refresh', 'بارگذاری', 'S-ACCOUNT-01', S + 's-account-01.html?state=loading']]],
+    ['J13 · ترب‌پی', [
+      ['percent', 'ترب‌پی، معرفی', 'S-TOROB-01', S + 's-torob-01.html'],
+      ['help', 'پرسش', 'S-TOROB-02', S + 's-torob-01.html?sheet=sheet-have'],
+      ['check', 'دارم', 'S-TOROB-03', S + 's-torob-01.html?state=yes'],
+      ['store', 'برای سایتم', 'S-TOROB-03', S + 's-torob-01.html?state=web'],
+      ['plus', 'ندارم', 'S-TOROB-03', S + 's-torob-01.html?state=no'],
+      ['hourglass', 'منتظر تأیید', 'S-TOROB-04', S + 's-torob-01.html?state=pending'],
+      ['check', 'وصل شد', 'S-TOROB-04', S + 's-torob-01.html?state=connected'],
+      ['x', 'تأیید نشد', 'S-TOROB-04', S + 's-torob-01.html?state=refused'],
+      ['warn', 'خطا', 'S-TOROB-04', S + 's-torob-01.html?state=error'],
+      ['refresh', 'بارگذاری', 'S-TOROB-01', S + 's-torob-01.html?state=loading']]],
+    ['J14 · لینک پرداخت', [
+      ['link', 'لینک‌های پرداخت', 'S-PAYLINK-01', S + 's-paylink-01.html'],
+      ['link', 'خالی', 'S-PAYLINK-01', S + 's-paylink-01.html?state=empty'],
+      ['stop', 'فعال نیست', 'S-PAYLINK-01', S + 's-paylink-01.html?state=off'],
+      ['plus', 'ساخت لینک', 'S-PAYLINK-02', S + 's-paylink-01.html?sheet=sheet-new'],
+      ['check', 'لینک آماده', 'S-PAYLINK-03', S + 's-paylink-01.html?state=done'],
+      ['refresh', 'بارگذاری', 'S-PAYLINK-01', S + 's-paylink-01.html?state=loading']]],
+    ['J16 · صفحه‌های خطا', [
+      ['search', 'پیدا نشد', 'S-ERROR-01', S + 's-error-01.html'],
+      ['offline', 'آفلاین', 'S-ERROR-01', S + 's-error-01.html?state=offline'],
+      ['server', 'خطای سرور', 'S-ERROR-01', S + 's-error-01.html?state=server'],
+      ['hourglass', 'نشست تمام شده', 'S-ERROR-01', S + 's-error-01.html?state=expired']]],
+    ['J15 · آموزش و راهنما', [
+      ['book', 'آموزش و راهنما', 'S-HELP-01 · استوری‌ها، ویدیوها، پرسش‌ها، پشتیبانی', S + 's-help-01.html'],
+      ['play', 'برگهٔ ویدیو', 'S-HELP-01', S + 's-help-01.html?sheet=sheet-video'],
+      ['search', 'جستجوی بی‌نتیجه', 'S-HELP-01', S + 's-help-01.html?state=zero'],
+      ['refresh', 'بارگذاری', 'S-HELP-01', S + 's-help-01.html?state=loading']]],
+    ['J5 · افزودن محصول (کپی پردای زنده + برگهٔ «از فروشگاه قبلی بیاور»)', [
+      ['box', 'محصولات، دکمهٔ «افزودن محصول»', 'S-PRODUCTS-01', S + 's-products-01.html'],
+      ['plus', 'برگهٔ ۱ · افزودن محصول (۳ ردیف)', 'S-PRODUCTS-01 · ?sheet=sheet-add', S + 's-products-01.html?sheet=sheet-add'],
+      ['store', 'برگهٔ ۲ · از فروشگاه قبلی بیاور (باسلام + سایت خودم «به‌زودی»)', 'S-PRODUCTS-01 · ?sheet=sheet-prev', S + 's-products-01.html?sheet=sheet-prev'],
+      ['info', 'برگهٔ ۲ · لمس ردیف غیرفعال «از سایت خودم بیاور»', 'S-PRODUCTS-01 · توست «این بخش به‌زودی فعال می‌شه.»', S + 's-products-01.html?sheet=sheet-prev&toast=' + encodeURIComponent('این بخش به‌زودی فعال می‌شه.') + '&kind=info'],
+      ['plus', 'محصولات خالی، افزودن محصول', 'S-PRODUCTS-01', S + 's-products-01.html?state=empty'],
+      ['edit', 'خودم می‌سازم · فرم خالی', 'S-PRODUCT-02 · یک صفحه، ۶ کارت', S + 's-product-02.html'],
+      ['edit', 'خودم می‌سازم · پرشده', 'S-PRODUCT-02', S + 's-product-02.html?state=filled'],
+      ['store', 'از باسلام بیاور · انتخاب محصولات', 'S-IMPORT-02 · شبکهٔ دوستونه', S + 's-import-02.html'],
+      ['instagram', 'از اینستاگرام بیاور · پست‌های خودتان', 'S-IMPORT-01', S + 's-import-01.html'],
+      ['check', 'بعد از ذخیره: صفحهٔ محصول، «فروش شروع شد»', 'S-PRODUCTS-02', S + 's-products-02.html?toast=' + encodeURIComponent('فروش شروع شد.')],
+      ['info', 'بعد از «ذخیره (شروع نشده)»: صفحهٔ محصول', 'S-PRODUCTS-02', S + 's-products-02.html?state=draft&toast=' + encodeURIComponent('محصول ذخیره شد.')]]],
+    ['J5 · حالت‌ها و برگه‌ها', [
+      ['warn', 'خطای نام و قیمت', 'S-PRODUCT-02 · ?state=error', S + 's-product-02.html?state=error'],
+      ['image', 'خطای حجم عکس', 'S-PRODUCT-02 · ?state=photoerr', S + 's-product-02.html?state=photoerr'],
+      ['layers', 'چند حالت روشن (ذخیره، شروع نشده)', 'S-PRODUCT-02 · ?state=models', S + 's-product-02.html?state=models'],
+      ['grid', 'برگهٔ دسته‌بندی', 'S-PRODUCT-02 · ?sheet=sheet-cat', S + 's-product-02.html?sheet=sheet-cat'],
+      ['search', 'برگهٔ دسته‌بندی، جستجو با نتیجه', 'S-PRODUCT-02', S + 's-product-02.html?sheet=sheet-cat&cq=' + encodeURIComponent('کیف')],
+      ['search', 'برگهٔ دسته‌بندی، بی‌نتیجه', 'S-PRODUCT-02', S + 's-product-02.html?sheet=sheet-cat&cq=' + encodeURIComponent('قایق')],
+      ['spark', 'پیشنهاد دسته از روی نام («شال نخی بهاره»)', 'S-PRODUCT-02 · ?state=suggest (تازه، در پردای زنده نیست)', S + 's-product-02.html?state=suggest'],
+      ['spark', 'نام بدون پیشنهاد دسته', 'S-PRODUCT-02 · ?state=nosuggest', S + 's-product-02.html?state=nosuggest'],
+      ['warn', 'دسته‌بندی‌ها باز نشد', 'S-PRODUCT-02 · ?state=caterror', S + 's-product-02.html?state=caterror'],
+      ['spark', 'از چک‌لیست میز کار', 'S-PRODUCT-02 · ?first=1', S + 's-product-02.html?first=1'],
+      ['refresh', 'فرم، بارگذاری', 'S-PRODUCT-02', S + 's-product-02.html?state=loading'],
+      ['check', 'باسلام: دو محصول انتخاب‌شده', 'S-IMPORT-02 · ?sel=1', S + 's-import-02.html?sel=1'],
+      ['box', 'باسلام: محصولی برای آوردن نیست', 'S-IMPORT-02', S + 's-import-02.html?state=empty'],
+      ['store', 'باسلام: غرفه پیدا نشد', 'S-IMPORT-02', S + 's-import-02.html?state=noshop'],
+      ['warn', 'باسلام: فهرست خوانده نشد', 'S-IMPORT-02', S + 's-import-02.html?state=error'],
+      ['refresh', 'باسلام: بارگذاری', 'S-IMPORT-02', S + 's-import-02.html?state=loading'],
+      ['check', 'اینستاگرام: سه پست انتخاب‌شده', 'S-IMPORT-01 · ?sel=1', S + 's-import-01.html?sel=1'],
+      ['instagram', 'اینستاگرام: پیج وصل نیست (زنده)', 'S-IMPORT-01', S + 's-import-01.html?state=noconnect'],
+      ['image', 'اینستاگرام: پستی پیدا نشد', 'S-IMPORT-01', S + 's-import-01.html?state=empty'],
+      ['warn', 'اینستاگرام: پست‌ها خوانده نشد', 'S-IMPORT-01', S + 's-import-01.html?state=error'],
+      ['refresh', 'اینستاگرام: بارگذاری', 'S-IMPORT-01', S + 's-import-01.html?state=loading'],
+      ['eye', 'پیش‌نمایش صفحهٔ خرید (فقط برای استوری‌ها، بیرون از جریان)', 'S-PRODUCT-04', S + 's-product-04.html']]],
+    ['الگوهای مشترک', [
+      ['refresh', 'بارگذاری (اسکلت): میز کار', 'S-HOME-01', S + 's-home-01.html?state=loading'],
+      ['refresh', 'بارگذاری (اسکلت): اتصال', 'S-CONNECT-01', S + 's-connect-01.html?state=loading'],
+      ['refresh', 'بارگذاری (اسکلت): محصولات', 'S-PRODUCTS-01', S + 's-products-01.html?state=loading'],
+      ['refresh', 'بارگذاری (اسکلت): افزودن محصول', 'S-PRODUCT-02', S + 's-product-02.html?state=loading'],
+      ['check', 'پیام موفقیت (توست)', 'S-HOME-01', S + 's-home-01.html?toast=پیجت وصل شد'],
+      ['spark', 'پایه‌ها: رنگ، حروف، اجزا', 'برگهٔ طراحی پردا', 'foundation.html']]]
+  ];
+  document.getElementById('hub').innerHTML = HUB.map(function (g) {
+    return '<h2 class="sec-label">' + g[0] + '</h2><div class="glass list" style="margin-top:var(--pd-s3); margin-bottom:var(--pd-s2)">' + g[1].map(function (r) {
+      return '<a class="li" href="' + PD.keep(r[3]) + '"><span class="icon-chip">' + PD.svg(r[0], 'ic-20') + '</span><span class="grow"><span class="t">' + r[1] + '</span><br><span class="d">' + r[2] + '</span></span>' + PD.svg('chev', 'chev ic-18') + '</a>'; }).join('') + '</div>';
+  }).join('');
+  // در چیدمان پهن، صفحه‌ها داخل قاب موبایل باز می‌شوند
+  var mq = matchMedia('(min-width:900px)');
+  function sync() {
+    document.querySelectorAll('.app-main a[href^="screens/"]').forEach(function (a) {
+      if (mq.matches) a.setAttribute('target', 'phone'); else a.removeAttribute('target');
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  sync();
+});
+</script>
+</body>
+</html>
