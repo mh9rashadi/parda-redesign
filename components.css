@@ -603,6 +603,7 @@ details.more[open] > summary .chev { transform:rotate(-90deg); }
 .ocard.late { border-color:var(--pd-error); }
 .ocard .lv { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; font-size:12.5px; line-height:1.6; }
 .ocard .lv .c { min-width:0; }
+.ocard .lv .c.nw { white-space:nowrap; }
 .ocard .lv .l { color:var(--pd-text-2); font-weight:600; }
 .ocard .lv .v { color:var(--pd-text); font-weight:800; }
 .ocard .lv .v.bad { color:var(--pd-st-bad-fg); }

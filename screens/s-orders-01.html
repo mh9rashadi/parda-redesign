@@ -55,7 +55,7 @@
     <article class="glass card ocard late" data-tab="unsent" data-pay="نقدی" data-city="شیراز" data-due="14050915" data-at="140509132115" id="o-first">
       <a class="body" href="s-orders-02.html?state=late" aria-label="جزئیات سفارش SC-7K2MQD، نگار احمدی">
         <div class="lv"><span class="c"><span class="l">کد سفارش:</span> <b class="v ltr">SC-7K2MQD</b></span><span class="c"><span class="l">روش پرداخت:</span> <b class="v">نقدی</b></span></div>
-        <div class="lv"><span class="c"><span class="l">ثبت سفارش:</span> <b class="v">۱۳ آذر ۱۴۰۵</b></span><span class="c"><span class="l">موعد ارسال:</span> <b class="v bad">۱۵ آذر ۱۴۰۵ · دیرکرد</b></span></div>
+        <div class="lv"><span class="c"><span class="l">ثبت سفارش:</span> <b class="v">۱۳ آذر</b></span><span class="c nw"><span class="l">موعد ارسال:</span> <b class="v bad">۱۵ آذر · دیرکرد</b></span></div>
         <div class="who"><span class="av">ن</span><span class="grow"><b class="t-card">نگار احمدی</b><span class="t-meta">گیرنده: نگار احمدی</span><span class="t-meta">فارس، شیراز</span></span></div>
         <div class="items"><span class="ph-img sm"><i data-i="image"></i></span><span class="grow"><span class="t-sm">کوله چرمی دست‌دوز <span class="nowrap">× ۱</span></span><b class="amt">۱٬۳۳۰٬۰۰۰ تومان</b></span><i data-i="chev"></i></div>
       </a>
@@ -168,7 +168,8 @@
   <div class="grab"></div>
   <div class="sheet-head"><h2 id="lb-title">چاپ برچسب‌های ارسال</h2><button class="icon-btn" data-sheet-close aria-label="بستن"><span><i data-i="x" class="ic-20"></i></span></button></div>
   <p class="t-sm" style="color:var(--pd-text-2)">برچسب سفارش‌های ارسال‌نشده پشت‌سرهم چاپ می‌شود.</p>
-  <div class="stack" style="gap:0; margin:8px 0 12px">
+  <p class="t-sm" id="lb-empty" style="color:var(--pd-text-2); margin:12px 0" hidden>سفارش ارسال‌نشده‌ای نیست که برچسب بخواهد.</p>
+  <div class="stack" id="lb-list" style="gap:0; margin:8px 0 12px">
     <div class="kv"><span class="k">نگار احمدی</span><span class="v">شیراز · <span class="ltr">SC-7K2MQD</span></span></div>
     <div class="kv"><span class="k">مریم کاظمی</span><span class="v">تهران · <span class="ltr">SC-4T9XBN</span></span></div>
     <div class="kv"><span class="k">الهام رضایی</span><span class="v">اصفهان · <span class="ltr">SC-9H3LWA</span></span></div>
@@ -242,7 +243,12 @@ document.addEventListener('pd-ready', function () {
   if (PD.state !== 'main') return;
 
   var done = PD.q.get('done') === '1';
-  if (done) { all('.ocard[data-tab="unsent"]').forEach(function (c) { c.remove(); }); $('late-bn').remove(); }
+  if (done) {
+    all('.ocard[data-tab="unsent"]').forEach(function (c) { c.remove(); }); $('late-bn').remove();
+    // nothing to print: empty line + disabled button in the labels sheet
+    $('lb-list').hidden = true; $('lb-empty').hidden = false;
+    var pa = $('print-all'); pa.disabled = true; pa.setAttribute('aria-disabled', 'true'); pa.firstChild.textContent = 'چاپ برچسب';
+  }
   var LABEL = { sort: { due: 'نزدیک‌ترین موعد ارسال', 'new': 'جدیدترین', old: 'قدیمی‌ترین' } };
   var DEF = { unsent: { sort: 'due', pay: 'همه', city: false }, shipped: { sort: 'new', carrier: 'همه' }, closed: { sort: 'new', status: 'همه' } };
   var F = JSON.parse(JSON.stringify(DEF)), tab = 'unsent', query = '';
