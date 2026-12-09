@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-WALLET-03 · حساب بانکی</title>
+<title>پردا · حساب بانکی</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-WALLET-03 · حساب بانکی.
      states: main (one verified card) · empty (no card, ?state=empty) · pending (card added, waiting for the bank check, ?state=pending) · locked (SMS lock, ?state=locked) · loading.
      sheets: sheet-card (افزودن کارت بانکی) | sheet-otp (کد پیامکی; from sheet-card = ثبت کارت، from the locked state = گشودن قفل; کد ۰۰۰۰۰ = wrong) | sheet-remove (حذف کارت).
      Flow/layout: Directam «حساب‌ها» (cards with a status pill, one add button at the bottom) and its card form sheet. OTP markup + auto-advance copied from s-auth-02. Copy: Parda. Card and bank data is fake. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
 
   <header class="topbar">

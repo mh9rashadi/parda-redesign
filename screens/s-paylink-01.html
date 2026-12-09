@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-PAYLINK-01 · لینک‌های پرداخت</title>
+<title>پردا · لینک‌های پرداخت</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-PAYLINK-01…03 · لینک پرداخت. states: main = list · empty (first link, ?state=empty) · off (feature not active for this shop, ?state=off) · done (link ready, ?state=done) · loading. sheet: sheet-new (ساخت لینک پرداخت), sheet-more (per link). Pay-link URL format is NOT known; hiparda.com/p/<token> is a placeholder.
      Flow/layout: Directam list page (intro line, filter chips with counts, cards with kebab actions) + create sheet, then a result page with the share card (S-PRODUCT-05 result hero).
      Features/copy: neutral content (the live panel has no pay-link page today): a fixed-amount link the seller sends to one buyer in the direct. Amount field takes digits only, shown with Persian digits and «٬» while typing. Links are shown truncated, copied in full. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
 
   <!-- topbar (state done has its own, inside the scene below) -->

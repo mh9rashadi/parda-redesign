@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-ORDERS-02 · جزئیات سفارش</title>
+<title>پردا · جزئیات سفارش</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
 <script>if (PD.state === 'address') PD.state = 'inst';   // alias: old address-wait links (wallet) open the inst (قسطی) order</script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-ORDERS-02 · جزئیات سفارش (pushed page) with S-ORDERS-03 ثبت ارسال, S-ORDERS-04 برچسب ارسال, S-ORDERS-05 لغو سفارش as sheets.
      Orders v2 (redesign/orders-v2/SPEC.md, 2026-12-09).
@@ -22,7 +23,6 @@
      Features/copy: Parda S-70…S-72 and the live panel (carriers, date chips, ready message with hiparda.com/o/s/<token>, «تا ۲ بار دیگر», cancel result text).
      Fake buyers, phones, addresses and tokens only. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
 
   <header class="topbar">

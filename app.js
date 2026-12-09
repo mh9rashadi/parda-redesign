@@ -5,8 +5,8 @@
   var q = new URLSearchParams(location.search), d = document.documentElement, ls = {};
   try { ls = window.localStorage; } catch (e) {}
   function pref(k, def) { var v = q.get(k); if (v) { try { ls.setItem('pd-' + k, v); } catch (e) {} return v; } try { return ls.getItem('pd-' + k) || def; } catch (e) { return def; } }
-  var theme = pref('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  var glass = pref('glass', 'auto');
+  var theme = 'light';
+  var glass = 'auto';
   // Glass rule (checkpoint 1): full glass is the default everywhere. Lite only when the browser cannot blur
   // or the OS asks for reduced transparency. The hub toggle (?glass=lite|full|auto) stays for testing.
   var canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-ACCOUNT-04 · هزینه ارسال</title>
+<title>پردا · هزینه ارسال</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-ACCOUNT-04 · هزینه ارسال (J12 «حساب من و تنظیمات فروشگاه», section 4).
      states: main = مبلغ ثابت ۸۰٬۰۰۰ تومان، پیک خاموش (default) · empty = هیچ حالتی انتخاب نشده، بنر هشدار به‌جای پیش‌نمایش (?state=empty) · loading (?state=loading)
@@ -16,7 +17,6 @@
      Features/copy: Parda shipping settings. Amount fields accept digits only, shown with Persian digits and «٬» while typing.
      The eye preview mirrors the buyer's payment page live; in state empty it is replaced by the warn banner until a choice is made. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
 
   <header class="topbar">

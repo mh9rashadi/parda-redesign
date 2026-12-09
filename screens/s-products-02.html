@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-PRODUCTS-02 · صفحهٔ محصول</title>
+<title>پردا · صفحهٔ محصول</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-PRODUCTS-02 · صفحهٔ محصول: a read-only view of one product, with the selling tools first.
      states: main = در حال فروش (default; کوله, 6 models; ?p=shal = single-model product) · draft = شروع نشده (?state=draft)
@@ -17,7 +18,6 @@
      FROZEN: product create/edit (J5 and «ویرایش محصول») waits for the Basalam add-product skill. Every «ویرایش» here is a placeholder (data-soon) on purpose.
      QR: Parda has two kinds, «فروش آنلاین» and «فروش حضوری»; the pattern drawn here is a fake, not a scannable code. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
 
   <header class="topbar">

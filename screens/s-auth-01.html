@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S-AUTH-01 · ورود فروشنده</title>
+<title>پردا · ورود فروشنده</title>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script src="../app.js"></script>
+<style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-AUTH-01 · ورود فروشنده (login and sign-up are the same entry: mobile + SMS code, Parda /m/login).
      states: main = empty field (default) · filled (?state=filled) · error = bad mobile (?state=error) · relogin = one-tap with the stored number (?state=relogin, Parda S-14)
@@ -14,7 +15,6 @@
      Flow/layout: Directam 10/15/16 (logo tile, title, one field, one button, loading inside the button).
      Copy: Parda S-06, S-14 as is. -->
 <body>
-<div class="proto-bar"><a href="../index.html">فهرست</a></div>
 <div class="app">
   <main class="auth">
     <div class="auth-brand" aria-hidden="true">
